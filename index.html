@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MCIDaddon.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0f9f93;--t2:#3cc9b8;--ink:#073b37;--mute:#587c78;--bg:#eefbf9;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(#fff,var(--bg));color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+.w{max-width:640px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d5efeb;padding-top:env(safe-area-inset-top,0px)}
+header .w{display:flex;align-items:center;gap:14px;height:64px}
+header b{color:var(--t);font-size:1.15rem;display:block}header small{font-size:.55rem;letter-spacing:.14em;color:var(--mute)}
+header div div{flex:1}.ik{font-size:1.4rem}
+section{scroll-margin-top:74px}
+.banner,.cta{background:linear-gradient(140deg,#0b7d74,var(--t2) 60%,#8fe3d8);color:#fff;border-radius:24px;padding:24px;margin-top:14px}
+.logo{width:116px;height:116px;border-radius:50%;background:#fff;color:var(--t);margin:0 auto 14px;display:grid;place-content:center;text-align:center;font-weight:800;letter-spacing:.12em}
+h1,h2{margin:0}h2{font-size:1.15rem}
+.pil{display:inline-block;border:1px solid #ffffff88;border-radius:99px;padding:5px 14px;font-size:.7rem;letter-spacing:.2em;margin:8px 0}
+.box,.kartu{background:var(--card);border-radius:20px;box-shadow:0 6px 20px #0f9f9318}
+.box{padding:20px;margin-top:14px}.box p{color:var(--mute);margin:8px 0 0}
+.judul{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.judul button{color:var(--t);font-weight:800;font-size:.75rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kat{padding:14px;text-align:left}.kat i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--t);font-style:normal;font-size:1.3rem;margin-bottom:12px}
+.kat strong,.kat em{display:block}.kat em{font-style:normal;color:var(--t);font-size:1.3rem;font-weight:800}
+.kat[aria-pressed=true]{outline:3px solid var(--t)}
+.produk{overflow:hidden;display:flex;flex-direction:column}
+.produk img,.foto{width:100%;aspect-ratio:1;object-fit:cover}
+.foto{display:grid;place-items:center;background:linear-gradient(135deg,#d9f6f2,#9fe3da);color:var(--t);font-size:3rem;font-weight:800}
+.isi{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;overflow-wrap:anywhere}
+.isi small{color:var(--t);font-weight:800;letter-spacing:.1em;font-size:.65rem}.isi p{margin:0;color:var(--mute);font-size:.85rem;flex:1}
+.beli{align-self:flex-start;background:var(--t);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;font-size:.8rem}
+#cari{width:100%;padding:12px 16px;border:1px solid #bfe6e1;border-radius:99px;background:#fff;margin-bottom:12px}
+.cta{text-align:center;margin-top:24px}.cta a{display:inline-block;background:#fff;color:var(--t);font-weight:800;border-radius:99px;padding:12px 28px}
+footer{text-align:center;padding:28px 14px;color:var(--mute);font-size:.8rem}footer b{display:block;font-size:1.3rem;color:var(--ink)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;max-width:616px;margin:auto;display:flex;background:var(--card);border:1px solid #bfe6e1;border-radius:28px;box-shadow:0 8px 24px #0f9f9333}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 10px;font-size:.75rem;font-weight:600;color:var(--mute)}
+nav span{display:grid;place-items:center;width:32px;height:32px;transition:.25s}
+nav a.aktif{color:var(--t)}
+nav a.aktif span{width:62px;height:62px;margin-top:-40px;margin-bottom:-4px;border-radius:50%;background:var(--t);color:#fff;border:5px solid #fff}
+button.ik{padding:6px;line-height:1}
+#pesan{position:fixed;left:24px;right:24px;bottom:110px;z-index:7;margin:auto;max-width:420px;padding:12px;border-radius:14px;background:var(--ink);color:#fff;text-align:center}#pesan[hidden]{display:none}
+#admin[hidden]{display:none}
+dialog{border:0;border-radius:20px;width:min(92vw,420px);color:var(--ink)}dialog::backdrop{background:#0008}
+label{display:block;font-weight:600;margin:10px 0}label>*{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #bfe6e1;border-radius:12px;font:inherit}
+.produk{cursor:pointer}
+#isidetail{display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+#isidetail img,#isidetail .foto{width:100%;max-height:45vh;aspect-ratio:4/3;object-fit:contain;border-radius:14px}
+#isidetail p{margin:0;white-space:pre-line}#isidetail .beli{align-self:stretch;text-align:center;padding:14px}
+@media(prefers-reduced-motion:no-preference){
+dialog[open]{animation:masuk .55s cubic-bezier(.16,1,.3,1)}
+#detail[open] #isidetail>:not(.xtutup){animation:naik .6s cubic-bezier(.16,1,.3,1) backwards}
+#isidetail>:nth-child(3){animation-delay:.08s!important}#isidetail>:nth-child(4){animation-delay:.13s!important}#isidetail>:nth-child(5){animation-delay:.18s!important}#isidetail>:nth-child(6){animation-delay:.23s!important}
+.xtutup{transition:rotate .25s,scale .25s}.xtutup:active{rotate:90deg;scale:.85}
+dialog[open]::backdrop{animation:pudar .35s}
+#pesan:not([hidden]){animation:turun .25s ease-out}
+.gerak{opacity:0;scale:.92;transition:opacity .45s,scale .45s}
+.gerak.tampak{opacity:1;scale:1}
+.kartu:active,.beli:active{transform:scale(.96)}
+}
+@keyframes masuk{from{opacity:0;transform:translateY(40%) scale(.96);filter:blur(8px)}}
+@keyframes naik{from{opacity:0;transform:translateY(18px)}}
+@keyframes pudar{from{opacity:0}}
+@keyframes turun{from{opacity:0;transform:translateY(-12px)}}
+dialog::backdrop{background:#04302c99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog{box-shadow:0 24px 60px #04302c55}
+.xtutup{position:sticky;top:0;z-index:2;align-self:flex-end;flex:none;width:44px;height:44px;margin-bottom:-54px;margin-right:6px;border-radius:50%;background:#fff;color:var(--ink);font-size:1.7rem;line-height:1;box-shadow:0 4px 14px #0004}
+dialog#menu{position:fixed;inset:12px auto 12px 12px;margin:0;width:min(84vw,360px);height:auto;max-height:none;padding:18px 16px;border:1px solid #ffffff66;border-radius:30px;color:#fff;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(circle at 80% 15%,#8fe3d899,transparent 40%),radial-gradient(circle at 10% 70%,#3cc9b888,transparent 45%),linear-gradient(160deg,#075e58,#0b7d74 55%,#04423e)}
+dialog#menu[open]{animation:geser .5s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){dialog#menu[open]{animation:none}}
+@keyframes geser{from{transform:translateX(-110%)}}
+.atas{display:flex;align-items:center;gap:12px}.atas div:nth-child(2){flex:1}.atas b{display:block;font-size:1.15rem}
+#menu small{letter-spacing:.18em;font-size:.68rem}#menu hr{border:0;border-top:1px solid #ffffff44;margin:14px 0}
+.bulat{width:60px;height:60px;border-radius:50%;background:#fff;color:var(--t);display:grid;place-items:center;font-weight:800}
+#tmenu{color:#fff;font-size:2rem;padding:4px 8px}
+#daftarmenu button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:18px;color:#fff;text-align:left}
+#daftarmenu button.pilih{background:#ffffff26;border-color:#ffffff77}
+#daftarmenu i{font-style:normal;width:26px;text-align:center}#daftarmenu span{flex:1}
+#daftarmenu em{font-style:normal;font-weight:800;background:#fff;color:var(--t);border-radius:99px;padding:4px 10px}
+#tema{display:flex;gap:8px;margin-bottom:14px}
+#tema button{flex:1;color:#fff;padding:10px;border:1px solid #ffffff44;border-radius:99px;font-weight:600}
+#tema button[aria-pressed=true]{background:#fff;color:#0b7d74}
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--ink:#e8fffc;--mute:#9cc9c4;--bg:#061a19;--card:#0d2a28;--t:#1fb5a6}
+[data-theme=dark] body{background:var(--bg)}
+[data-theme=dark] :is(header,nav,#cari,dialog:not(#menu),.xtutup,.cta a){background-color:var(--card)}
+[data-theme=dark] :is(header,nav,#cari,#menu a,label>*){border-color:#1c4d49}
+[data-theme=dark] label>*{background:var(--bg);color:var(--ink)}
+[data-theme=dark] nav a.aktif span{border-color:var(--card)}
+[data-theme=dark] .foto{background:linear-gradient(135deg,#0c4743,#127068);color:#bff5ee}
+[data-theme=dark] #pesan{color:var(--bg)}
+[data-theme=dark] #menu{box-shadow:inset 0 0 0 100vmax #0005}
+@media(prefers-reduced-motion:no-preference){
+.logo{animation:melayang 3.5s ease-in-out infinite}
+.ik,.beli,#tema button,#daftarmenu button,.judul button{transition:scale .2s,background-color .25s}
+.ik:active,#tema button:active,.judul button:active,#daftarmenu button:active{scale:.9}
+nav a.aktif span svg{animation:pantul .45s}
+.kat:active i{animation:goyang .4s}
+.kat i{animation:pantul .5s}
+.judul button:active,.beli:active{letter-spacing:.06em}
+#tema button[aria-pressed=true]{animation:putar .5s}
+#menu[open] #daftarmenu>*{animation:sisip .4s ease-out backwards}
+#daftarmenu>:nth-child(2){animation-delay:.04s!important}#daftarmenu>:nth-child(3){animation-delay:.08s!important}#daftarmenu>:nth-child(4){animation-delay:.12s!important}#daftarmenu>:nth-child(n+5){animation-delay:.18s!important}
+.riak{position:fixed;z-index:9;width:14px;height:14px;margin:-7px;border-radius:50%;background:#3cc9b8;pointer-events:none}
+}
+@keyframes melayang{50%{translate:0 -7px}}
+@keyframes pantul{40%{translate:0 -6px;scale:1.18}}
+@keyframes goyang{30%{rotate:-14deg}70%{rotate:12deg}}
+@keyframes putar{from{rotate:-12deg;scale:.9}}
+@keyframes sisip{from{opacity:0;translate:-24px 0}}
+#testimoni input{width:100%;padding:12px;margin:8px 0;border:1px solid #bfe6e1;border-radius:14px;background:var(--card);color:var(--ink)}
+#ruang[hidden],#fmasuk[hidden]{display:none}
+#pesanchat{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#pesanchat p{margin:0;padding:8px 12px;border-radius:14px;background:#0f9f931f;color:var(--ink);align-self:flex-start;max-width:85%;overflow-wrap:anywhere}
+#pesanchat p.saya{align-self:flex-end;background:#0f9f9344}#pesanchat b{display:block;font-size:.7rem;color:var(--t)}
+#fkirim{display:flex;gap:8px;align-items:center}#keluar{color:var(--mute);margin-top:8px}
+#opsi button{display:block;width:100%;padding:12px;margin-top:8px;border-radius:99px;border:1px solid #bfe6e1;font-weight:600}
+#opsi #hsemua{background:#c62828;border-color:#c62828;color:#fff}#opsi [hidden]{display:none}
+#pesanchat p{cursor:pointer}
+#halchat #pesanchat{height:52vh}
+body{overflow-x:clip}
+.garis{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:linear-gradient(90deg,#0f9f93,#8fe3d8);transform-origin:left;pointer-events:none}
+#bcari,#bwa{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0f9f931a;color:var(--t)}
+@media(prefers-reduced-motion:no-preference){
+#bcari,#bwa{animation:muncul .7s cubic-bezier(.2,1.6,.4,1) backwards}#bwa{animation-delay:.12s}
+#bcari svg{animation:intip 4s ease-in-out infinite}
+#bwa svg{animation:dering 4s ease-in-out 2s infinite}
+#bwa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--t2);animation:denyut 2s ease-out infinite;pointer-events:none}
+#bcari:active,#bwa:active{background:var(--t);color:#fff;scale:.85}
+}
+@keyframes muncul{from{opacity:0;scale:0;rotate:-120deg}}
+@keyframes intip{0%,70%,100%{transform:none}78%{transform:translate(-3px,-2px) rotate(-12deg)}88%{transform:translate(3px,2px) scale(1.15)}}
+@keyframes dering{0%,70%,100%{rotate:0deg}75%,85%{rotate:-16deg}80%,90%{rotate:16deg}}
+@keyframes denyut{from{opacity:.8}to{opacity:0;scale:1.55}}
+#fberita[hidden]{display:none}.kabar{padding:12px 0;border-bottom:1px solid #bfe6e155}.kabar strong,.kabar small{display:block}.kabar p{white-space:pre-line;overflow-wrap:anywhere}.kabar button{color:#c62828;font-weight:600}
+#flogin[hidden],#panel[hidden],#fgrup[hidden],#bunduh[hidden]{display:none}.hapus{color:#c62828;font-weight:600;align-self:flex-start}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.produk .baris span{font-size:.75rem;font-weight:600;color:var(--mute)}
+.produk .isi .ringkas{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dialog#detail{width:min(92vw,440px);border-radius:28px;padding:22px}
+#detail .baris small{color:var(--t);font-weight:800;letter-spacing:.1em}
+#detail .xtutup{position:static;margin:0;background:#0f9f931a;box-shadow:none}
+.kepala{display:flex;gap:16px;align-items:center}
+#isidetail .kepala img,#isidetail .kepala .foto{width:96px;height:96px;flex:none;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.kepala b{display:block;color:var(--t)}.chip{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:#0f9f931a;color:var(--t);font-size:.75rem;font-weight:800}
+.angka{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid #bfe6e1;padding:12px 0}
+.angka b{display:block}.angka span{font-size:.75rem;color:var(--mute)}
+#akun[hidden],#kotaksandi[hidden],#fmasuk[hidden]{display:none}
+#slotmasuk input,.sandibaris input{width:100%;padding:12px;margin:8px 0;border:1px solid #bfe6e1;border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+.statistik{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;text-align:center;font-size:.8rem;color:var(--mute)}
+.statistik div{background:#0f9f9314;border-radius:16px;padding:14px}.statistik b{display:block;font-size:1.6rem;color:var(--t)}
+.garisluar{display:inline-block;border:1px solid var(--t);color:var(--t);border-radius:99px;padding:9px 18px;margin-top:8px;font-weight:800;font-size:.8rem}.merah{color:#c62828;border-color:#c62828}
+.sandibaris{display:flex!important;gap:8px;align-items:center;border:0!important;padding:0!important}.sandibaris button{font-size:1.2rem;padding:8px}
+#bunduh,#bunduh2{display:none!important}#uid{user-select:all;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="w"><button class="ik" id="bmenu" aria-label="Menu" aria-expanded="false">☰</button><div><b>MCIDADDON</b><small>PUSAT DOWNLOAD ADDON MINECRAFT</small></div><button class="ik" id="bcari" aria-label="Cari"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button class="ik" id="bwa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg></button></div></header>
+<dialog id="menu" aria-label="Menu"><div class="atas"><div class="bulat">MCID</div><div><b>MCIDADDON</b><small>ADDON MINECRAFT</small></div><button id="tmenu" type="button" aria-label="Tutup">×</button></div><hr><div id="tema" role="group" aria-label="Tema"><button type="button" data-tema="light">☀️ Terang</button><button type="button" data-tema="dark">🌙 Gelap</button></div><small>MENU</small><div id="daftarmenu"></div></dialog>
+<dialog id="opsi" aria-label="Hapus pesan"><h2>Hapus pesan?</h2><button type="button" id="hsaya">Hapus untuk saya</button><button type="button" id="hsemua">Hapus untuk semua orang</button><button type="button" id="hbatal">Batal</button></dialog>
+<dialog id="infoadmin" aria-label="Info Admin"><h2>Info Admin</h2><p>Admin MCIDaddon mengelola addon dan berita. Hubungi admin untuk request atau melaporkan link rusak.</p>
+<p><a class="beli" href="https://wa.me/6282211919905" target="_blank" rel="noopener">Chat WhatsApp 082211919905</a></p><p><a class="garisluar" href="https://chat.whatsapp.com/GPJEElX1N343etT1qS0Kan" target="_blank" rel="noopener">Grup WhatsApp</a></p><button type="button" id="tutupinfo">Tutup</button></dialog>
+<main class="w">
+<section class="banner" id="home"><div class="logo">MCID<br>ADDON</div><h1>MCIDADDON</h1><div class="pil">TOSCA EDITION</div><div>ADDON × TEXTURE × APLIKASI</div></section>
+<div class="box"><small>SELAMAT DATANG DI</small><h2>MCIDADDON.COM</h2><p>Temukan addon, texture pack, dan aplikasi untuk Minecraft kamu.</p></div>
+<section id="kategori"><div class="judul"><h2>KATEGORI PRODUK</h2><button data-semua>LIHAT SEMUA →</button></div><div class="grid" id="kat"></div></section>
+<div id="admin" class="box" hidden><button class="beli" id="badd">+ Tambahkan addon</button> <button class="beli" id="bunduh">Unduh index.html baru</button><p>Addon baru baru terlihat pengunjung setelah file yang diunduh diunggah ke Netlify.</p></div>
+<section id="produk"><div class="judul"><h2>PRODUK TERBARU</h2><button data-semua>LIHAT SEMUA →</button></div><input id="cari" type="search" placeholder="Cari addon…" aria-label="Cari"><div class="grid" id="daftar"></div></section>
+<section class="cta" id="kontak"><h2>Butuh addon lain?</h2><p>Hubungi kami untuk request addon atau texture pack.</p><a id="wa" href="#kontak">HUBUNGI KAMI</a></section>
+
+</main>
+<div class="w" id="halprofil" hidden>
+<section class="box" id="profil"><p id="stprofil" role="status"></p><div id="slotmasuk"></div>
+<div id="akun" hidden><small>AKUN SAYA</small><div class="baris"><h2 id="namaakun"></h2><span class="chip" id="lencana">Anggota</span></div>
+<p><small>ID akun: <span id="uid"></span></small></p>
+<div class="statistik"><div><b id="jmladdon">0</b>Total Addon</div><div><b id="jmlajuan">0</b>Ajuan Saya</div></div>
+<button type="button" class="beli" id="ajukan">+ Ajukan Addon</button> <a class="garisluar" href="#testimoni">Obrolan</a> <button type="button" class="garisluar merah" id="keluar2">Keluar</button></div></section>
+<section class="box" id="kotaksandi" hidden><h2>Ubah Password</h2><form id="fsandi"><label>Password Lama<span class="sandibaris"><input id="lama" type="password" minlength="6" autocomplete="current-password" required><button type="button" data-lihat="lama" aria-label="Lihat password">👁</button></span></label><label>Password Baru<span class="sandibaris"><input id="baru" type="password" minlength="6" autocomplete="new-password" required><button type="button" data-lihat="baru" aria-label="Lihat password">👁</button></span></label><button class="beli">Simpan Password</button><p id="stsandi" role="status"></p></form></section>
+</div>
+<div class="w" id="halchat" hidden><p><a href="#home">← Kembali ke beranda</a></p><section class="box"><h2>📢 Berita Admin</h2><div id="berita"></div>
+<form id="fberita" hidden><label>Judul berita<input name="judul" maxlength="80" required></label><label>Isi<textarea name="isi" rows="3" maxlength="600" required></textarea></label><button class="beli">Tambah berita</button> <button type="button" class="beli" id="bunduh2">Unduh index.html baru</button><p>Berita langsung tayang setelah ditambahkan.</p></form></section>
+<section class="box" id="testimoni"><h2>Obrolan</h2><p id="stchat" role="status">Menghubungkan…</p>
+<form id="fmasuk"><input id="nm" placeholder="Nama (huruf/angka)" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" required><input id="sandi" type="password" placeholder="Kata sandi (min. 6)" autocomplete="current-password" minlength="6" required><button class="beli">Masuk / Daftar</button></form>
+<div id="ruang" hidden><div id="pesanchat" aria-live="polite" data-lenis-prevent></div><form id="fkirim"><input id="teks" placeholder="Tulis pesan…" maxlength="300" required><button class="beli">Kirim</button></form><button type="button" id="keluar">Keluar</button></div>
+<p>Atau ngobrol di grup WhatsApp:</p><p><a class="beli" id="gabung" href="#testimoni">Gabung Grup WhatsApp</a></p><p id="info" role="status"></p><form id="fgrup" hidden><label>Link grup WhatsApp<input name="grup" type="url" placeholder="https://chat.whatsapp.com/…"></label><button class="beli">Simpan link</button></form></section></div>
+<dialog id="detail"><div id="isidetail"></div></dialog>
+<dialog id="dlg"><form id="form"><h2>Tambahkan addon</h2>
+<label>Judul<input name="judul" required></label>
+<label>Kategori<select name="kategori"></select></label>
+<label>Deskripsi<textarea name="desk" rows="2"></textarea></label>
+<label>Pembuat<input name="pembuat"></label><label>Versi<input name="versi" placeholder="1.26+"></label><label>Ukuran<input name="ukuran" placeholder="538 KB"></label>
+<label>Gambar<input name="gambar" type="file" accept="image/*"></label>
+<label>Link unduhan<input name="link" type="url" required placeholder="https://…"></label>
+<button class="beli">Simpan</button> <button type="button" id="batal">Batal</button></form></dialog>
+<footer><b>MCIDADDON.COM</b>© 2026 MCIDaddon.com</footer>
+<p id="pesan" role="status" hidden></p>
+<nav aria-label="Menu pintasan"><a href="#home"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg></span>Home</a><a href="#produk"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Addon</a><a href="#testimoni"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/></svg></span>Obrolan</a><a href="#profil"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-8 13-8 14 0"/></svg></span>Profil</a></nav>
+<script>
+// Isi nomor WhatsApp, contoh: '6281234567890'
+const WA='6282211919905';
+// Tambah item baru di daftar ini. "gambar" diisi nama file atau link gambar.
+//<data>
+const ITEM=[
+{"judul": "Action and stuff 113", "kategori": "Texture Pack", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/8vpztzrtwnexzft/Actions+Stuff+1.13+resources_by_kingfad.mcpack/file"},
+{"judul": "Cinematic Interaction", "kategori": "Addon", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/3eqljj22tqy7jg8/CinematicInteractions_Bedrok_v1.15.0.mcaddon/file"},
+{"judul": "Better Village", "kategori": "Addon", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/vvho4699kc647ka/better+Villages.mctemplate/file"},
+{"judul": "Minimal Armor v1.2", "kategori": "Texture Pack", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/295uo192b1gxyy6/My_Minimal_Armor_v1.2.mcpack/file"},
+{"judul": "Reforged Armors v1", "kategori": "Texture Pack", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/v2qlu2b3en68yqg/reforged_Armors_v1_alpha_%2528vinzalways.mcpack/file"},
+{"judul": "Better Grass v1.0.1", "kategori": "Texture Pack", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/e4297ztsjldffnn/bettergrass-v1.0.1_%2528vinzalways.mcpack/file"},
+{"judul": "Xnova model v2", "kategori": "Texture Pack", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/utkh7xhqmj6bc8w/Xnova+Model+v2.mcpack/file"},
+{"judul": "Gamemode Switcher", "kategori": "Addon", "desk": "", "gambar": "", "link": "https://www.curseforge.com/minecraft-bedrock/addons/gamemode-switcher/download/7442016"},
+{"judul": "Litematica", "kategori": "Addon", "desk": "Addon untuk mempermudah dalam membangun rumah", "gambar": "", "link": "https://www.mediafire.com/file/hwbqn36h8zfd3hg/50++epic+schematics+builds+for+mcpe.mcaddon/file"},
+{"judul": "Spatial GUI v1.9", "kategori": "Addon", "desk": "", "gambar": "", "link": "https://www.mediafire.com/file/dnqy3zxzbd7y11p/Spatial_GUI_v_1_9_4_VibrantVisuals.mcaddon/file"},
+{"judul": "MC Patch 26.70", "kategori": "Aplikasi", "desk": "Size 830 mb", "gambar": "", "link": "https://www.mediafire.com/file/p1z8i12jke1ectq/Minecraft_Patch_1.26.70.3_64%252632_Bit_Music.apk/file"},
+{"judul": "Zalith Launcher 2", "kategori": "Aplikasi", "desk": "", "gambar": "", "link": "https://github.com/MovTery/ZalithLauncher2/releases/latest"}
+];
+//</data>
+//<berita>
+const BERITA=[];
+//</berita>
+//<atur>
+const ATUR={"versi": 1, "grup": "https://chat.whatsapp.com/GPJEElX1N343etT1qS0Kan"};
+//</atur>
+const KAT=[['Addon','🧩'],['Map','🗺️'],['Texture Pack','🎨'],['Skin','👕'],['Aplikasi','📱'],['Link','🔗']];
+let pilih='';
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+function tampil(){
+  kat.replaceChildren(...KAT.map(([k,ikon])=>{
+    const b=el('button',{className:'kartu kat'});
+    b.setAttribute('aria-pressed',pilih===k);
+    b.append(el('i',{textContent:ikon}),el('strong',{textContent:k}),el('em',{textContent:ITEM.filter(i=>i.kategori===k).length}),el('small',{textContent:'Produk →'}));
+    b.onclick=()=>{pilih=pilih===k?'':k;tampil();produk.scrollIntoView()};
+    return b;
+  }));
+  const q=cari.value.toLowerCase();
+  const list=ITEM.filter(i=>(!pilih||i.kategori===pilih)&&(i.judul+i.desk).toLowerCase().includes(q));
+  daftar.replaceChildren(...list.map(i=>{
+    const c=el('article',{className:'kartu produk'}),isi=el('div',{className:'isi'});
+    c.append(i.gambar?el('img',{src:i.gambar,alt:i.judul}):el('div',{className:'foto',textContent:i.judul[0]}),isi);
+    const atas=el('div',{className:'baris'});
+    atas.append(el('small',{textContent:i.kategori.toUpperCase()}),el('span',{textContent:'⤓ '+jumlah(i)}));
+    isi.append(atas,el('strong',{textContent:i.judul}),el('p',{className:'ringkas',textContent:i.desk}),tombolUnduh(i,'UNDUH'));
+    if(isAdmin){
+      const u=el('button',{type:'button',className:'beli',textContent:'Edit'}),h=el('button',{type:'button',className:'hapus',textContent:'Hapus'});
+      u.onclick=()=>bukaForm(i);
+      h.onclick=()=>{if(confirm('Hapus '+i.judul+'?')){ITEM.splice(ITEM.indexOf(i),1);simpanDraf();tampil()}};
+      isi.append(u,h);
+    }
+    c.tabIndex=0;
+    c.onclick=e=>{if(!e.target.closest('a,button'))lihat(i)};
+    c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)lihat(i)};
+    return c;
+  }));
+  if(!list.length)daftar.append(el('p',{textContent:'Belum ada item.'}));
+}
+document.querySelectorAll('[data-semua]').forEach(b=>b.onclick=()=>{pilih='';cari.value='';tampil();produk.scrollIntoView()});
+function bukaWA(e){
+  if(e)e.preventDefault();
+  if(WA){window.open('https://wa.me/'+WA,'_blank','noopener');return}
+  pesan.textContent='Nomor WhatsApp belum diisi.';pesan.hidden=false;setTimeout(()=>pesan.hidden=true,2500);
+}
+bwa.onclick=bukaWA;wa.onclick=bukaWA;
+let halaman='home';
+function ke(id){menu.close();setTimeout(()=>{location.hash=id;pindah()},300)}
+function isiMenu(){
+  const baris=(ikon,nama,aksi,aktif,angka)=>{
+    const t=el('button',{type:'button',className:aktif?'pilih':''});
+    t.append(el('i',{textContent:ikon}),el('span',{textContent:nama}));
+    if(angka!==undefined)t.append(el('em',{textContent:angka}));
+    t.onclick=aksi;return t;
+  };
+  const buka=id=>()=>{halaman=id;ke(id)};
+  const saring=k=>()=>{halaman='produk';pilih=k;cari.value='';tampil();ke('produk')};
+  daftarmenu.replaceChildren(
+    baris('⌂','Home',buka('home'),halaman==='home'),
+    baris('▦','Semua Produk',saring(''),halaman==='produk'&&!pilih,ITEM.length),
+    baris('💬','Obrolan',buka('testimoni'),halaman==='testimoni'),
+    baris('👤','Profil',buka('profil'),halaman==='profil'),
+    baris('ℹ️','Info Admin',()=>{menu.close();infoadmin.showModal()},false),
+    el('hr'),
+    ...KAT.map(([k,ikon])=>baris(ikon,k,saring(k),halaman==='produk'&&pilih===k)));
+}
+bmenu.onclick=()=>{
+  halaman=document.querySelector('nav a.aktif')?.hash.slice(1)||'home';
+  isiMenu();menu.showModal();bmenu.setAttribute('aria-expanded',true);
+};
+tmenu.onclick=()=>menu.close();
+menu.onclick=e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left||e.clientY<r.top||e.clientY>r.bottom)menu.close()}};
+menu.addEventListener('close',()=>bmenu.setAttribute('aria-expanded',false));
+tutupinfo.onclick=()=>infoadmin.close();
+bcari.onclick=()=>{location.hash='produk';pindah();cari.focus({preventScroll:true});produk.scrollIntoView()};
+const tautan=[...document.querySelectorAll('nav a')];
+let sebelumnya=null;
+// animasi saat halaman berganti (juga saat pertama dibuka)
+function animasiHalaman(obrol){
+  if(!halus)return;
+  const wadah=location.hash==='#testimoni'?halchat:location.hash==='#profil'?halprofil:document.querySelector('main');
+  const dari=sebelumnya===null?'translateY(30px)':obrol?'translateX(70px)':'translateX(-70px)';
+  wadah.animate([{opacity:0,transform:dari+' scale(.97)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:550,easing:'cubic-bezier(.16,1,.3,1)'});
+  [...(wadah===halchat?wadah.querySelector('section'):wadah).children].forEach((x,n)=>x.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:500,delay:80+Math.min(n,5)*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+  const garis=el('div',{className:'garis'});
+  document.body.append(garis);
+  garis.animate([{transform:'scaleX(0)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.8},{transform:'scaleX(1)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>garis.remove();
+}
+function pindah(){
+  const h=location.hash,hal=h==='#testimoni'?'obrol':h==='#profil'?'profil':'home';
+  halchat.hidden=hal!=='obrol';halprofil.hidden=hal!=='profil';
+  document.querySelectorAll('main,footer').forEach(x=>x.hidden=hal!=='home');
+  // satu form masuk dipakai di Obrolan dan Profil
+  if(hal==='profil')slotmasuk.append(fmasuk);else ruang.before(fmasuk);
+  if(hal!=='home')scrollTo(0,0);else document.getElementById(h.slice(1))?.scrollIntoView();
+  aktifkan();
+  if(hal!==sebelumnya){animasiHalaman(hal!=='home');sebelumnya=hal}
+}
+addEventListener('hashchange',pindah);
+function aktifkan(){
+  if(!halchat.hidden||!halprofil.hidden){const h=halchat.hidden?'#profil':'#testimoni';tautan.forEach(a=>a.classList.toggle('aktif',a.hash===h));return}
+  let id='home';
+  for(const a of tautan){const t=a.hash.slice(1);if(t==='testimoni'||t==='profil')continue;if(document.getElementById(t).getBoundingClientRect().top<innerHeight/2)id=t}
+  tautan.forEach(a=>a.classList.toggle('aktif',a.hash==='#'+id));
+}
+addEventListener('scroll',aktifkan,{passive:true});
+tautan.forEach(a=>a.addEventListener('click',()=>setTimeout(()=>tautan.forEach(x=>x.classList.toggle('aktif',x===a)),600)));
+aktifkan();
+cari.oninput=tampil;
+function setTema(t){
+  document.documentElement.dataset.theme=t;
+  tema.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===t));
+  try{localStorage.setItem('tema',t)}catch(e){}
+}
+tema.onclick=e=>{const b=e.target.closest('button');if(b)setTema(b.dataset.tema)};
+let temaAwal='light';
+try{temaAwal=localStorage.getItem('tema')||temaAwal}catch(e){}
+setTema(temaAwal);
+const idAddon=i=>encodeURIComponent(i.judul).slice(0,200);
+window.JUMLAH=window.JUMLAH||{};
+function jumlah(i){return window.JUMLAH[idAddon(i)]||0}
+function tombolUnduh(i,teks){
+  const t=el('a',{className:'beli',textContent:teks,href:i.link,target:'_blank',rel:'noopener'});
+  t.dataset.addon=idAddon(i);return t;
+}
+function lihat(i){
+  const tutup=el('button',{textContent:'×',className:'xtutup',type:'button',ariaLabel:'Tutup'});
+  tutup.onclick=()=>detail.close();
+  const atas=el('div',{className:'baris'}),kepala=el('div',{className:'kepala'}),info=el('div'),angka=el('div',{className:'angka'});
+  atas.append(el('small',{textContent:'DETAIL ADDON'}),tutup);
+  info.append(el('h2',{textContent:i.judul}),el('b',{textContent:i.pembuat||''}),el('span',{className:'chip',textContent:i.kategori}));
+  kepala.append(i.gambar?el('img',{src:i.gambar,alt:i.judul}):el('div',{className:'foto',textContent:i.judul[0]}),info);
+  for(const [nilai,nama] of [[jumlah(i),'Unduhan'],[i.versi||'-','Versi'],[i.ukuran||'-','Ukuran']]){
+    const k=el('div');k.append(el('b',{textContent:nilai}),el('span',{textContent:nama}));angka.append(k);
+  }
+  isidetail.replaceChildren(atas,kepala,angka,tombolUnduh(i,'⤓ UNDUH SEKARANG'),el('h3',{textContent:'Tentang addon ini'}),el('p',{textContent:i.desk||'Belum ada deskripsi.'}));
+  detail.showModal();
+}
+addEventListener('jumlah',()=>tampil());
+detail.onclick=e=>{if(e.target===detail)detail.close()};
+let isAdmin=false;
+KAT.forEach(([k])=>form.kategori.add(new Option(k)));
+function setMode(){
+  admin.hidden=false;bunduh.hidden=fberita.hidden=fgrup.hidden=!isAdmin;
+  admin.querySelector('p').textContent=isAdmin?'Mode admin: perubahan langsung tayang.':'Kiriman addon dikirim ke admin lewat WhatsApp untuk dicek sebelum tayang.';
+  form.elements.namedItem('gambar').parentElement.hidden=!isAdmin;
+}
+function simpanDraf(){
+  try{localStorage.setItem('draf_admin',JSON.stringify({versi:ATUR.versi,ITEM,BERITA,grup:ATUR.grup}))}
+  catch(e){alert('Draf tidak bisa disimpan. Unduh file sebelum menutup halaman.')}
+}
+let diedit=null;
+function bukaForm(i){
+  diedit=i;form.reset();
+  if(i)for(const k of ['judul','kategori','desk','link','pembuat','versi','ukuran'])form.elements.namedItem(k).value=i[k]||'';
+  dlg.querySelector('h2').textContent=i?'Edit addon':'Tambahkan addon';
+  dlg.showModal();
+}
+badd.onclick=()=>bukaForm(null);
+batal.onclick=()=>dlg.close();
+async function kecilkan(file){
+  const g=await createImageBitmap(file),n=Math.min(1,360/Math.max(g.width,g.height));
+  const k=el('canvas',{width:g.width*n,height:g.height*n}),x=k.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,k.width,k.height);x.drawImage(g,0,0,k.width,k.height);
+  return k.toDataURL('image/jpeg',.7);
+}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    const f=form.elements,foto=f.namedItem('gambar').files[0],lama=diedit;
+    const i={judul:f.namedItem('judul').value,kategori:f.namedItem('kategori').value,desk:f.namedItem('desk').value,gambar:foto?await kecilkan(foto):lama?lama.gambar:'',link:f.namedItem('link').value,pembuat:f.namedItem('pembuat').value,versi:f.namedItem('versi').value,ukuran:f.namedItem('ukuran').value};
+    if(!/^https?:\/\//i.test(i.link))throw new Error('Link harus diawali http atau https.');
+    if(!isAdmin){
+      const teks='Kiriman addon\nJudul: '+i.judul+'\nKategori: '+i.kategori+'\nDeskripsi: '+i.desk+'\nLink: '+i.link;
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(teks),'_blank','noopener');
+      try{localStorage.setItem('ajuan',+localStorage.getItem('ajuan')+1)}catch(x){}
+    }else{
+      if(lama)ITEM[ITEM.indexOf(lama)]=i;else ITEM.unshift(i);
+      simpanDraf();tampil();
+    }
+    form.reset();dlg.close();
+  }catch(err){alert(err.message)}
+};
+const blok=(tanda,nama,isi)=>'//<'+tanda+'>\nconst '+nama+'='+JSON.stringify(isi,null,1).replace(/</g,'\\u003c')+';\n//</'+tanda+'>';
+bunduh.onclick=async()=>{
+  try{
+    let teks=await (await fetch(location.pathname,{cache:'no-store'})).text();
+    for(const [tanda,nama,isi] of [['data','ITEM',ITEM],['berita','BERITA',BERITA],['atur','ATUR',{...ATUR,versi:ATUR.versi+1}]]){
+      const hasil=blok(tanda,nama,isi);
+      teks=teks.replace(new RegExp('//<'+tanda+'>[\\s\\S]*?//</'+tanda+'>'),()=>hasil);
+    }
+    el('a',{href:URL.createObjectURL(new Blob([teks],{type:'text/html'})),download:'index.html'}).click();
+  }catch(e){alert('Gagal. Buka lewat alamat website di Netlify, bukan dari file di HP.')}
+};
+tampil();
+const halus=matchMedia('(prefers-reduced-motion: no-preference)').matches&&'animate'in document.body;
+if(halus){
+  // animasi keluar jendela
+  [detail,dlg,menu].forEach(d=>{
+    const tutupAsli=d.close.bind(d);
+    let jalan=false;
+    d.close=()=>{
+      if(jalan||!d.open)return;
+      jalan=true;
+      d.animate(d===menu?[{transform:'none'},{transform:'translateX(-110%)'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(30%) scale(.96)',filter:'blur(8px)'}],{duration:260,easing:'cubic-bezier(.4,0,1,1)'}).onfinish=()=>{jalan=false;tutupAsli()};
+    };
+    d.addEventListener('cancel',e=>{e.preventDefault();d.close()});
+  });
+  // kartu masuk dan keluar saat digulir
+  if('IntersectionObserver'in window){
+    const lihatLayar=new IntersectionObserver(list=>list.forEach(x=>x.target.classList.toggle('tampak',x.isIntersecting)));
+    const pasang=()=>document.querySelectorAll('.banner,.box,.kartu,.cta').forEach(x=>{x.classList.add('gerak');lihatLayar.observe(x)});
+    new MutationObserver(pasang).observe(daftar,{childList:true});
+    new MutationObserver(pasang).observe(kat,{childList:true});
+    pasang();
+  }
+}
+// efek riak saat tombol ditekan
+addEventListener('pointerdown',e=>{
+  const t=e.target.closest('button,.beli,.cta a,nav a');
+  if(!t||!halus)return;
+  const r=el('span',{className:'riak'});
+  r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+  (t.closest('dialog')||document.body).append(r);
+  r.animate([{opacity:.6,scale:1},{opacity:0,scale:5}],{duration:450,easing:'ease-out'}).onfinish=()=>r.remove();
+});
+// ===== GRUP =====
+function pasangGrup(){
+  if(ATUR.grup){gabung.href=ATUR.grup;gabung.target='_blank';gabung.rel='noopener';gabung.onclick=null}
+  else{gabung.href='#testimoni';gabung.removeAttribute('target');gabung.onclick=e=>{e.preventDefault();document.getElementById('info').textContent='Link grup belum diisi.'}}
+}
+fgrup.onsubmit=e=>{
+  e.preventDefault();
+  const link=fgrup.elements.namedItem('grup').value.trim();
+  if(!link.startsWith('https://chat.whatsapp.com/'))return alert('Link harus diawali https://chat.whatsapp.com/');
+  ATUR.grup=link;simpanDraf();pasangGrup();
+  document.getElementById('info').textContent='Link grup disimpan.';
+};
+// ===== BERITA =====
+function tampilBerita(){
+  berita.replaceChildren(...BERITA.map(b=>{
+    const k=el('article',{className:'kabar'});
+    k.append(el('strong',{textContent:b.judul}),el('small',{textContent:new Date(b.waktu).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}),el('p',{textContent:b.isi}));
+    if(isAdmin){
+      const h=el('button',{type:'button',textContent:'Hapus'});
+      h.onclick=()=>{BERITA.splice(BERITA.indexOf(b),1);simpanDraf();tampilBerita()};
+      k.append(h);
+    }
+    return k;
+  }));
+  if(!BERITA.length)berita.append(el('p',{textContent:'Belum ada berita.'}));
+}
+fberita.onsubmit=e=>{
+  e.preventDefault();
+  const f=fberita.elements,b={judul:f.namedItem('judul').value,isi:f.namedItem('isi').value,waktu:Date.now()};
+  BERITA.unshift(b);simpanDraf();fberita.reset();tampilBerita();
+};
+bunduh2.onclick=()=>bunduh.onclick();
+// ===== MODE ADMIN (#admin) =====
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function masukAdmin(){
+  isAdmin=true;
+  const d=baca('draf_admin');
+  if(d&&d.versi===ATUR.versi){ITEM.splice(0,ITEM.length,...d.ITEM);BERITA.splice(0,BERITA.length,...d.BERITA);ATUR.grup=d.grup||ATUR.grup}
+  else{
+    // draf dari versi sebelumnya
+    ITEM.unshift(...(baca('draf')||[]).filter(x=>!ITEM.some(i=>i.link===x.link)));
+    BERITA.unshift(...(baca('draf_berita')||[]).filter(x=>!BERITA.some(b=>b.waktu===x.waktu)));
+    simpanDraf();
+    try{localStorage.removeItem('draf');localStorage.removeItem('draf_berita')}catch(e){}
+  }
+  fgrup.elements.namedItem('grup').value=ATUR.grup;
+  setMode();tampil();tampilBerita();pasangGrup();
+}
+setMode();pasangGrup();tampilBerita();
+pindah();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.13.5/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+// Jika salah satu pustaka gagal dimuat, website tetap berjalan.
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // Lenis: gulir halus
+  if(window.Lenis){
+    document.documentElement.style.scrollBehavior='auto';
+    document.querySelectorAll('dialog').forEach(d=>d.setAttribute('data-lenis-prevent',''));
+    const lenis=new Lenis({lerp:.1});
+    const putar=t=>{lenis.raf(t);requestAnimationFrame(putar)};
+    requestAnimationFrame(putar);
+    if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update);
+  }
+  // GSAP: pembukaan banner, parallax logo, garis kemajuan gulir
+  if(window.gsap){
+    gsap.from('.banner > :not(.logo)',{y:30,opacity:0,duration:.8,stagger:.12,ease:'power3.out',delay:.2});
+    gsap.from('.logo',{rotation:-180,opacity:0,duration:1.1,ease:'back.out(1.6)'});
+    if(window.ScrollTrigger){
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to('.logo',{y:40,ease:'none',scrollTrigger:{trigger:'.banner',start:'top 70px',end:'bottom top',scrub:true}});
+      addEventListener('hashchange',()=>setTimeout(()=>ScrollTrigger.refresh(),100));
+    }
+  }
+  // Motion: judul bagian meluncur masuk, tombol membal saat ditekan
+  if(window.Motion){
+    Motion.inView('.judul',x=>{Motion.animate(x,{opacity:[0,1],x:[-30,0]},{duration:.5})});
+    addEventListener('click',e=>{
+      const t=e.target.closest('.beli,.cta a,nav a');
+      if(t)Motion.animate(t,{scale:[.9,1]},{type:'spring',stiffness:500,damping:15});
+    });
+  }
+})();
+</script>
+<script type="module">
+// ===== OBROLAN FIREBASE =====
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const HAPUS_HARI=7; // 1 = harian, 7 = mingguan (samakan dengan Rules)
+const $=id=>document.getElementById(id);
+const info=t=>$('stchat').textContent=$('stprofil').textContent=t;
+try{
+  const [{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(V+'firebase-'+n+'.js')));
+  const app=initializeApp({apiKey:"AIzaSyAa3rymU8NyIDxnHUUO-U1eSjS4ds9iFEQ",authDomain:"mcid-fa962.firebaseapp.com",projectId:"mcid-fa962",storageBucket:"mcid-fa962.firebasestorage.app",messagingSenderId:"725184336531",appId:"1:725184336531:web:402a2afb1b32b7aa697366"});
+  const auth=A.getAuth(app),db=F.getFirestore(app),kotak=F.collection(db,'obrolan');
+  const batas=()=>new Date(Date.now()-HAPUS_HARI*864e5);
+  let nama='',stop=null,dipilih=null,daftarPesan=[];
+  const kunciHilang=()=>'sembunyi_'+nama;
+  const hilang=()=>{try{return JSON.parse(localStorage.getItem(kunciHilang()))||[]}catch(e){return []}};
+  function gambar(){
+    const sembunyi=hilang();
+    $('pesanchat').replaceChildren(...daftarPesan.filter(m=>!sembunyi.includes(m.id)&&m.waktu.toDate()>batas()).map(m=>{
+      const p=document.createElement('p'),b=document.createElement('b');
+      p.className=m.nama===nama?'saya':'';p.tabIndex=0;b.textContent=m.nama;p.append(b,m.teks);
+      const pilih=()=>{dipilih=m.id;$('hsemua').hidden=m.nama!==nama;$('opsi').showModal()};
+      p.onclick=pilih;p.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pilih()}};
+      return p;
+    }));
+    $('pesanchat').scrollTop=$('pesanchat').scrollHeight;
+  }
+  async function bersihkan(){
+    try{
+      const lama=await F.getDocs(F.query(kotak,F.where('waktu','<',new Date(batas()-60000)),F.limit(50)));
+      lama.forEach(d=>F.deleteDoc(d.ref).catch(()=>{}));
+    }catch(e){}
+  }
+  F.onSnapshot(F.collection(db,'unduhan'),snap=>{
+    window.JUMLAH=window.JUMLAH||{};
+    snap.docs.forEach(d=>window.JUMLAH[d.id]=d.data().jumlah);
+    dispatchEvent(new Event('jumlah'));
+  },()=>{});
+  addEventListener('click',e=>{
+    const t=e.target.closest('a[data-addon]');
+    if(t)F.setDoc(F.doc(db,'unduhan',t.dataset.addon),{jumlah:F.increment(1)},{merge:true}).catch(()=>{});
+  });
+  const konten=F.doc(db,'situs','konten');
+  const toast=t=>{const p=$('pesan');p.textContent=t;p.hidden=false;setTimeout(()=>p.hidden=true,5000)};
+  const segarkanTampilan=()=>{setMode();tampil();tampilBerita();pasangGrup()};
+  F.onSnapshot(konten,d=>{
+    if(!d.exists())return;
+    const k=d.data();
+    ITEM.splice(0,ITEM.length,...k.item);BERITA.splice(0,BERITA.length,...k.berita);ATUR.grup=k.grup;
+    segarkanTampilan();
+  },()=>{});
+  // menggantikan penyimpanan draf: langsung tayang untuk semua orang
+  window.simpanDraf=()=>{
+    if(!isAdmin)return;
+    F.setDoc(konten,JSON.parse(JSON.stringify({item:ITEM,berita:BERITA,grup:ATUR.grup})))
+      .then(()=>toast('Tersimpan dan sudah tayang.'))
+      .catch(e=>toast('Gagal menyimpan ('+e.code+').'));
+  };
+  async function cekAdmin(u){
+    let admin=false;
+    if(u)try{admin=(await F.getDoc(F.doc(db,'admins',u.uid))).exists()}catch(e){}
+    if(auth.currentUser?.uid!==u?.uid)return;
+    isAdmin=admin;
+    $('lencana').textContent=admin?'Admin':'Anggota';
+    $('uid').textContent=u?u.uid:'';
+    if(admin){
+      try{if(!(await F.getDoc(konten)).exists()){masukAdmin();window.simpanDraf()}}catch(e){}
+      $('fgrup').elements.namedItem('grup').value=ATUR.grup;
+    }
+    segarkanTampilan();
+  }
+  A.onAuthStateChanged(auth,u=>{
+    cekAdmin(u);
+    stop?.();stop=null;daftarPesan=[];$('pesanchat').replaceChildren();
+    $('fmasuk').hidden=!!u;$('ruang').hidden=!u;
+    $('akun').hidden=$('kotaksandi').hidden=!u;$('fsandi').reset();$('stsandi').textContent='';
+    if(u){
+      let ajuan=0;try{ajuan=+localStorage.getItem('ajuan')}catch(e){}
+      $('namaakun').textContent='@'+u.email.split('@')[0];$('jmladdon').textContent=ITEM.length;$('jmlajuan').textContent=ajuan;
+    }
+    if(!u){nama='';info('Masuk untuk mengobrol.');return}
+    nama=u.email.split('@')[0];info('Masuk sebagai '+nama);bersihkan();
+    stop=F.onSnapshot(F.query(kotak,F.orderBy('waktu','desc'),F.limit(50)),snap=>{
+      daftarPesan=snap.docs.map(d=>({id:d.id,...d.data({serverTimestamps:'estimate'})})).reverse();
+      gambar();
+    },e=>info('Gagal memuat obrolan ('+e.code+'). Cek Firestore dan Rules.'));
+    // gulir ke pesan terbaru saat halaman obrolan dibuka
+    addEventListener('hashchange',()=>setTimeout(()=>$('pesanchat').scrollTop=$('pesanchat').scrollHeight,100));
+  });
+  $('fmasuk').onsubmit=async e=>{
+    e.preventDefault();info('Memproses…');
+    const email=$('nm').value.trim().toLowerCase()+'@mcidaddon.local',sandi=$('sandi').value;
+    try{
+      try{await A.signInWithEmailAndPassword(auth,email,sandi)}
+      catch(x){await A.createUserWithEmailAndPassword(auth,email,sandi)}
+      $('fmasuk').reset();
+    }catch(x){
+      info(x.code==='auth/email-already-in-use'?'Kata sandi salah, atau nama sudah dipakai.':x.code==='auth/operation-not-allowed'?'Email/Password belum diaktifkan di Firebase.':'Gagal masuk ('+x.code+').');
+    }
+  };
+  $('fkirim').onsubmit=async e=>{
+    e.preventDefault();
+    const isi=$('teks').value.trim();
+    if(!isi)return;
+    $('teks').value='';
+    try{await F.addDoc(kotak,{nama,teks:isi,waktu:F.serverTimestamp()})}
+    catch(x){$('teks').value=isi;info('Pesan gagal dikirim ('+x.code+').')}
+  };
+  $('hbatal').onclick=()=>$('opsi').close();
+  $('hsaya').onclick=()=>{
+    try{localStorage.setItem(kunciHilang(),JSON.stringify([...hilang(),dipilih].slice(-200)))}catch(e){}
+    $('opsi').close();gambar();
+  };
+  $('hsemua').onclick=async()=>{
+    $('opsi').close();
+    try{await F.deleteDoc(F.doc(kotak,dipilih))}catch(x){info('Pesan gagal dihapus ('+x.code+').')}
+  };
+  $('keluar').onclick=$('keluar2').onclick=()=>A.signOut(auth);
+  $('ajukan').onclick=()=>bukaForm(null);
+  addEventListener('hashchange',()=>{
+    if(!auth.currentUser)return;
+    try{$('jmlajuan').textContent=+localStorage.getItem('ajuan')}catch(e){}
+    $('jmladdon').textContent=ITEM.length;
+  });
+  document.querySelectorAll('[data-lihat]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.lihat);i.type=i.type==='password'?'text':'password'});
+  $('fsandi').onsubmit=async e=>{
+    e.preventDefault();
+    const u=auth.currentUser,st=$('stsandi');st.textContent='Menyimpan…';
+    try{
+      await A.reauthenticateWithCredential(u,A.EmailAuthProvider.credential(u.email,$('lama').value));
+      await A.updatePassword(u,$('baru').value);
+      $('fsandi').reset();st.textContent='Password berhasil diubah.';
+    }catch(x){st.textContent=x.code==='auth/invalid-credential'||x.code==='auth/wrong-password'?'Password lama salah.':'Gagal mengubah password ('+x.code+').'}
+  };
+}catch(e){info('Obrolan tidak bisa dimuat. Cek koneksi internet.')}
+</script>
+</body>
+</html>
